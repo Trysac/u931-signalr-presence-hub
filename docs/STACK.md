@@ -14,7 +14,7 @@
 | NuGet lock files | `packages.lock.json` per project, restored in locked mode: reproducible builds. |
 | Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over the lock files. |
 | gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| GitHub Actions | Thin CI wrapper over the local gates. |
 
 ## Discarded
 
