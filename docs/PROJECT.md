@@ -7,7 +7,8 @@ Track user presence and room membership across server instances through a plugga
 ## Scope
 
 - In-scope: The implementation of `PresenceNode` and state convergence logic, the `IBackplane` interface and `InMemoryBackplane` implementation, and the public API documented in `README.md`.
-- Out-of-scope: ASP.NET Core SignalR hub adapters, Redis/Azure SignalR backplane implementations, persistent storage, authentication and authorization, and external I/O services.
+- Also in scope since 2026-12-26: the SignalR hub, its registration in ASP.NET Core and the Redis backplane.
+- Out-of-scope: Azure SignalR Service, persistent storage, authentication and authorization, and external I/O services.
 
 ## Timeline
 

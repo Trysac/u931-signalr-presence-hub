@@ -8,6 +8,7 @@
 | dotnet CLI + MSBuild | The standard build; shared settings in `Directory.Build.props`, one solution `Library.sln`. |
 | dotnet format | Whitespace, code style (`.editorconfig`) and analyzer fixes; no options to argue about. |
 | .NET analyzers (`latest-recommended`) | Quality, reliability and security rules plus code style in the build, warnings as errors. |
+| ASP.NET Core + StackExchange.Redis | SignalR is part of the shared framework; Redis is the usual transport between its servers (ADR 0003). |
 | xUnit + FsCheck | Example-based and property-based tests. |
 | coverlet | Line coverage of the library; the gate reads its Cobertura report. |
 | NuGet lock files | `packages.lock.json` per project, restored in locked mode: reproducible builds. |

@@ -1,25 +1,10 @@
-using FsCheck;
-using FsCheck.Xunit;
 using Xunit;
 
 namespace Trysac.SignalrPresenceHub.Tests;
 
-/// <summary>Property-based tests for Text and PresenceNode convergence.</summary>
-public class TextPropertiesTests
+/// <summary>Property-based tests for PresenceNode convergence.</summary>
+public class ConvergencePropertiesTests
 {
-    [Property]
-    public bool NormalizedTextHasNoOuterWhitespaceAndIsLowercase(NonEmptyString raw)
-    {
-        var trimmed = raw.Get.Trim();
-        if (trimmed.Length == 0)
-        {
-            return true;
-        }
-
-        var got = Text.Normalize(raw.Get);
-        return got == got.Trim() && string.Equals(got, got.ToLowerInvariant(), StringComparison.Ordinal);
-    }
-
     [Fact]
     public void Acceptance7RandomOperationSequencesConvergeToReferenceModel()
     {

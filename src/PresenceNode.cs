@@ -377,6 +377,34 @@ public sealed class PresenceNode : IDisposable
         }
     }
 
+    /// <summary>Returns <c>true</c> if <paramref name="userId"/> has a connection in <paramref name="room"/> on any known instance.</summary>
+    /// <param name="userId">User identifier to query.</param>
+    /// <param name="room">Room name to query.</param>
+    /// <returns><c>true</c> if the user is in the room; otherwise <c>false</c>.</returns>
+    public bool IsInRoom(string userId, string room)
+    {
+        ValidateName(userId, nameof(userId));
+        ValidateName(room, nameof(room));
+
+        lock (_lock)
+        {
+            return IsUserInRoomUnlocked(userId, room);
+        }
+    }
+
+    /// <summary>Returns the connections of this node in <paramref name="room"/>, without those of other instances.</summary>
+    /// <param name="room">Room name to query.</param>
+    /// <returns>Connection identifiers, in no particular order.</returns>
+    public IReadOnlyList<string> LocalConnectionsIn(string room)
+    {
+        ValidateName(room, nameof(room));
+
+        lock (_lock)
+        {
+            return [.. _localConnections.Values.Where(c => c.Rooms.Contains(room)).Select(c => c.ConnectionId)];
+        }
+    }
+
     /// <summary>Returns the distinct user identifiers with at least one connection in <paramref name="room"/>, ordered with <see cref="StringComparer.Ordinal"/>.</summary>
     /// <param name="room">Room name to query.</param>
     /// <returns>Ordinal-sorted distinct user identifiers in the room.</returns>

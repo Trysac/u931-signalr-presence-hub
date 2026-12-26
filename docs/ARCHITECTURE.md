@@ -2,7 +2,15 @@
 
 ## Overview
 
-`Trysac.SignalrPresenceHub` implements a convergent multi-instance presence and room membership state machine without depending on ASP.NET Core or external transport packages.
+`Trysac.SignalrPresenceHub` is a convergent multi-instance presence and room membership state machine, `PresenceNode`, with an ASP.NET Core layer on top. The node knows nothing about SignalR or Redis: it only uses `IBackplane`.
+
+## ASP.NET Core layer
+
+- `PresenceHub` turns the life of a SignalR connection into `Connect`, `Join`, `Leave` and `Disconnect`.
+- `PresenceService` starts the node with the server, calls `Tick` twice per heartbeat interval and notifies clients. Each server tells only its own connections, by identifier and not by SignalR group, so nobody is told twice when SignalR has a Redis backplane too.
+- Node events are raised outside the lock, so two threads may raise theirs in either order. The service reads the current state when it sends: the last update about a user and a room is always right.
+- `RedisBackplane` carries the messages as JSON (`BackplaneJson`). Bytes that are not a message are ignored.
+- The instance identifier is new in each start, because the sequence numbers begin again with the process.
 
 ## State Model
 
